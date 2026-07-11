@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: zoom-clone-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: FRONTEND_URL
+        sync: false
+      - key: DATABASE_URL
+        value: sqlite:////var/data/zoom_clone.db
+    disk:
+      name: zoom-clone-data
+      mountPath: /var/data
+      sizeGB: 1
